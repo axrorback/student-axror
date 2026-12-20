@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: student-axror
+
+# "student-axror-env" Secret bu yerda YO'Q: u serverda qo'lda yaratiladi
+# (deploy/scripts/install-argocd.sh yoki secret.example.yaml ga qarang).
+resources:
+  - namespace.yaml
+  - postgres.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+
+images:
+  - name: ghcr.io/axrorback/student-axror
+    newTag: latest

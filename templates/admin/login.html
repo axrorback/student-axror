@@ -1,0 +1,13 @@
+{% extends "admin/login.html" %}
+{% block content %}
+{% if AUTHENTIK_ENABLED %}
+<div style="margin-bottom: 1.5em; text-align: center;">
+    <a class="button" style="display:block; padding: 10px; font-size: 1rem;"
+       href="{% url 'oidc_authentication_init' %}?next={{ next|default:'/admin-panel/'|urlencode }}">
+        Authentik orqali kirish
+    </a>
+</div>
+<p style="text-align:center; color: var(--body-quiet-color);">yoki lokal hisob bilan:</p>
+{% endif %}
+{{ block.super }}
+{% endblock %}

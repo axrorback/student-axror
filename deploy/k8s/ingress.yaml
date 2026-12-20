@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: student-axror
+  annotations:
+    # cert-manager o'rnatilgan bo'lsa Let's Encrypt sertifikat oladi.
+    # Cloudflare Tunnel ishlatsangiz, bu annotatsiya va tls blokini olib tashlang.
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  # ingressClassName ko'rsatilmagan: klasterdagi default IngressClass ishlatiladi
+  # (k3s da traefik). Kerak bo'lsa: ingressClassName: nginx
+  tls:
+    - hosts: [student.axror.cloud]
+      secretName: student-axror-tls
+  rules:
+    - host: student.axror.cloud
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: student-axror
+                port:
+                  name: http

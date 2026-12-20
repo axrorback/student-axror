@@ -1,0 +1,31 @@
+# argo-cd Helm chart (https://argoproj.github.io/argo-helm) uchun qiymatlar.
+global:
+  domain: argocd.axror.cloud
+
+configs:
+  params:
+    # TLS ingress (traefik/nginx yoki Cloudflare) da tugaydi
+    server.insecure: true
+  cm:
+    admin.enabled: true
+    # Authentik SSO. Authentik'da "argocd" slugli OAuth2/OpenID provider yarating,
+    # Redirect URI: https://argocd.axror.cloud/auth/callback
+    oidc.config: |
+      name: Authentik
+      issuer: https://auth.axror.cloud/application/o/argocd/
+      clientID: $oidc.authentik.clientID
+      clientSecret: $oidc.authentik.clientSecret
+      requestedScopes: ["openid", "profile", "email"]
+  rbac:
+    policy.default: role:readonly
+    policy.csv: |
+      g, argocd-admins, role:admin
+    scopes: "[groups]"
+
+server:
+  ingress:
+    enabled: true
+    # ingressClassName: traefik   # bo'sh = klaster default IngressClass
+    annotations:
+      cert-manager.io/cluster-issuer: letsencrypt
+    tls: true

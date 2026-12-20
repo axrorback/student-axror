@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: student-axror
+  labels: {app: student-axror}
+spec:
+  selector: {app: student-axror}
+  ports:
+    - port: 80
+      targetPort: http
+      name: http

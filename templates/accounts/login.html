@@ -114,6 +114,12 @@
                     </button>
                 </form>
 
+                {% if AUTHENTIK_ENABLED %}
+                <a href="{% url 'oidc_authentication_init' %}" class="btn btn-outline-secondary w-100 mt-3 small">
+                    <i class="bi bi-shield-check me-1"></i> teacher_login --via authentik
+                </a>
+                {% endif %}
+
                 <div class="text-center mt-4 pt-3 border-dashed-geek">
                     <a href="https://www.axror.tech" target="_blank" class="text-decoration-none small text-accent" style="font-size: 0.8rem;">
                         <i class="bi bi-arrow-left-short"></i> axror.tech tarmog'iga qaytish
