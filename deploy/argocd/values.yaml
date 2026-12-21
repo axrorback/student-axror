@@ -1,21 +1,15 @@
 # argo-cd Helm chart (https://argoproj.github.io/argo-helm) uchun qiymatlar.
+# Uy server: Cloudflare Tunnel TLS'ni tugatadi, ingress va cert-manager kerak emas.
+# Tunnel: argocd.axror.tech -> http://localhost:30080 (argocd-server NodePort).
 global:
-  domain: argocd.axror.cloud
+  domain: argocd.axror.tech
 
 configs:
   params:
-    # TLS ingress (traefik/nginx yoki Cloudflare) da tugaydi
+    # TLS Cloudflare'da tugaydi
     server.insecure: true
   cm:
     admin.enabled: true
-    # Authentik SSO. Authentik'da "argocd" slugli OAuth2/OpenID provider yarating,
-    # Redirect URI: https://argocd.axror.cloud/auth/callback
-    oidc.config: |
-      name: Authentik
-      issuer: https://auth.axror.cloud/application/o/argocd/
-      clientID: $oidc.authentik.clientID
-      clientSecret: $oidc.authentik.clientSecret
-      requestedScopes: ["openid", "profile", "email"]
   rbac:
     policy.default: role:readonly
     policy.csv: |
@@ -24,8 +18,17 @@ configs:
 
 server:
   ingress:
-    enabled: true
-    # ingressClassName: traefik   # bo'sh = klaster default IngressClass
-    annotations:
-      cert-manager.io/cluster-issuer: letsencrypt
-    tls: true
+    enabled: false
+  service:
+    type: NodePort
+    nodePortHttp: 30080
+    nodePortHttps: 30443
+
+# 4 GB RAM'li server uchun keraksiz komponentlar o'chirilgan.
+# SSO Dex orqali emas, to'g'ridan-to'g'ri Authentik OIDC (values-oidc.yaml).
+dex:
+  enabled: false
+notifications:
+  enabled: false
+applicationSet:
+  replicas: 0

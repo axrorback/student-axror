@@ -69,7 +69,7 @@ AUTHENTICATION_BACKENDS = [
 # --- Authentik (OIDC) ---
 # Authentik'da OAuth2/OpenID provider yarating, slug: AUTHENTIK_APP_SLUG.
 # Redirect URI: https://<domen>/oidc/callback/
-AUTHENTIK_URL = os.getenv("AUTHENTIK_URL", "").rstrip("/")          # https://auth.axror.cloud
+AUTHENTIK_URL = os.getenv("AUTHENTIK_URL", "").rstrip("/")          # https://auth.axror.tech
 AUTHENTIK_APP_SLUG = os.getenv("AUTHENTIK_APP_SLUG", "student-axror")
 OIDC_RP_CLIENT_ID = os.getenv("OIDC_RP_CLIENT_ID", "")
 OIDC_RP_CLIENT_SECRET = os.getenv("OIDC_RP_CLIENT_SECRET", "")

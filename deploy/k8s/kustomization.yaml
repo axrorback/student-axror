@@ -9,7 +9,6 @@ resources:
   - postgres.yaml
   - deployment.yaml
   - service.yaml
-  - ingress.yaml
 
 images:
   - name: ghcr.io/axrorback/student-axror
