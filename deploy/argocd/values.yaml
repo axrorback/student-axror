@@ -1,0 +1,34 @@
+# argo-cd Helm chart (https://argoproj.github.io/argo-helm) uchun qiymatlar.
+# VPS: Nginx TLS'ni tugatadi (certbot), ingress va cert-manager kerak emas.
+# Nginx: argocd.axror.cloud -> http://127.0.0.1:30080 (argocd-server NodePort).
+global:
+  domain: argocd.axror.cloud
+
+configs:
+  params:
+    # TLS Nginx'da tugaydi
+    server.insecure: true
+  cm:
+    admin.enabled: true
+  rbac:
+    policy.default: role:readonly
+    policy.csv: |
+      g, argocd-admins, role:admin
+    scopes: "[groups]"
+
+server:
+  ingress:
+    enabled: false
+  service:
+    type: NodePort
+    nodePortHttp: 30080
+    nodePortHttps: 30443
+
+# 4 GB RAM'li server uchun keraksiz komponentlar o'chirilgan.
+# SSO Dex orqali emas, to'g'ridan-to'g'ri Authentik OIDC (values-oidc.yaml).
+dex:
+  enabled: false
+notifications:
+  enabled: false
+applicationSet:
+  replicas: 0
