@@ -1,9 +1,9 @@
-# Uy serverga deploy: Authentik + ArgoCD
+# VPS'ga deploy: Authentik + ArgoCD
 
 ```
 GitHub (main) ──push──▶ Actions: test → image ghcr.io → deploy/k8s newTag commit
                                                               │
-uy server (k8s) ◀──sync── ArgoCD (argocd.axror.tech) ◀───────┘
+VPS (k3s) ◀──sync── ArgoCD (argocd.axror.cloud) ◀───────┘
 ```
 
 ## 1. Authentik'da ikkita provider yarating
@@ -14,7 +14,7 @@ uy server (k8s) ◀──sync── ArgoCD (argocd.axror.tech) ◀────�
 |---|---|---|
 | Application slug | `student-axror` | `argocd` |
 | Client type | Confidential | Confidential |
-| Redirect URI | `https://student.axror.tech/oidc/callback/` | `https://argocd.axror.tech/auth/callback` |
+| Redirect URI | `https://student.axror.cloud/oidc/callback/` | `https://argocd.axror.cloud/auth/callback` |
 | Signing key | authentik Self-signed Certificate (RS256) | xuddi shunday |
 
 Guruhlar (Directory → Groups):
@@ -26,21 +26,39 @@ Guruhlar (Directory → Groups):
 Ikkala guruhning hech biriga kirmagan foydalanuvchi ilovaga Authentik orqali kira olmaydi.
 Talabalar avvalgidek Acharya login bilan kiradi.
 
-## 2. Cloudflare Tunnel
+## 2. VPS: DNS va Nginx
 
-Uy server Cloudflare Tunnel orqali ochiladi, ingress va cert-manager ishlatilmaydi.
-Tunnel'da (Zero Trust → Networks → Tunnels → Public hostnames):
+DNS (Cloudflare, DNS only): `argocd.axror.cloud` va `student.axror.cloud` → VPS IP.
 
-| Hostname | Service |
-|---|---|
-| `argocd.axror.tech` | `http://localhost:30080` (argocd-server NodePort) |
-| `student.axror.tech` | `http://localhost:30081` (ilova NodePort) |
+`/etc/nginx/sites-available/argocd.axror.cloud`:
 
-`student.axror.tech` hozir Heroku'ga yo'naltirilgan: yangi server tayyor bo'lgandan keyin o'zgartiring.
+```nginx
+server {
+    listen 80;
+    server_name argocd.axror.cloud;
+    location / {
+        proxy_pass http://127.0.0.1:30080;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 300s;
+    }
+}
+```
+
+```bash
+sudo ln -s /etc/nginx/sites-available/argocd.axror.cloud /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d argocd.axror.cloud
+```
+
+`student.axror.cloud` uchun xuddi shunday, `proxy_pass http://127.0.0.1:30081;`.
 
 ## 3. Serverda o'rnatish
 
-80-port band (plane), shuning uchun k3s traefik'siz o'rnatiladi:
+80/443-portlar Nginx'da, shuning uchun k3s traefik'siz o'rnatiladi:
 
 ```bash
 curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--disable traefik" sh -

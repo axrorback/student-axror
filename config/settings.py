@@ -18,9 +18,9 @@ def env_bool(name, default=False):
 
 DEBUG = env_bool("DEBUG", True)
 
-ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "student.axror.tech,127.0.0.1,localhost")
+ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "student.axror.cloud,127.0.0.1,localhost")
 
-CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS", "https://student.axror.tech")
+CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS", "https://student.axror.cloud")
 
 CORS_ORIGIN_ALLOW_ALL = True
 
@@ -69,7 +69,7 @@ AUTHENTICATION_BACKENDS = [
 # --- Authentik (OIDC) ---
 # Authentik'da OAuth2/OpenID provider yarating, slug: AUTHENTIK_APP_SLUG.
 # Redirect URI: https://<domen>/oidc/callback/
-AUTHENTIK_URL = os.getenv("AUTHENTIK_URL", "").rstrip("/")          # https://auth.axror.tech
+AUTHENTIK_URL = os.getenv("AUTHENTIK_URL", "").rstrip("/")          # https://auth.axror.cloud
 AUTHENTIK_APP_SLUG = os.getenv("AUTHENTIK_APP_SLUG", "student-axror")
 OIDC_RP_CLIENT_ID = os.getenv("OIDC_RP_CLIENT_ID", "")
 OIDC_RP_CLIENT_SECRET = os.getenv("OIDC_RP_CLIENT_SECRET", "")

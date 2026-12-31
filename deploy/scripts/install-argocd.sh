@@ -6,7 +6,7 @@
 #
 # Nima qiladi:
 #   1. (ixtiyoriy) cert-manager + Let's Encrypt ClusterIssuer o'rnatadi
-#   2. ArgoCD ni Helm orqali o'rnatadi (NodePort 30080, tunnel: argocd.axror.tech)
+#   2. ArgoCD ni Helm orqali o'rnatadi (NodePort 30080, Nginx: argocd.axror.cloud)
 #   3. ArgoCD uchun Authentik SSO client ID/secret ni argocd-secret ga yozadi
 #   4. student-axror namespace va student-axror-env Secret ni yaratadi
 #   5. ArgoCD Application ni qo'llaydi -> repo avtomatik deploy bo'ladi
@@ -65,7 +65,7 @@ fi
 if [[ "${ARGOCD_ONLY:-false}" == "true" ]]; then
   echo
   echo "ArgoCD tayyor (ARGOCD_ONLY=true, ilova o'rnatilmadi)."
-  echo "  ArgoCD:   https://argocd.axror.tech  (tunnel -> http://localhost:30080)"
+  echo "  ArgoCD:   https://argocd.axror.cloud  (Nginx -> http://127.0.0.1:30080)"
   echo -n "  admin paroli: "
   kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
   exit 0
@@ -91,7 +91,7 @@ kubectl apply -f "$ROOT/deploy/argocd/application.yaml"
 
 echo
 echo "Tayyor."
-echo "  ArgoCD:   https://argocd.axror.tech  (tunnel -> http://localhost:30080)"
+echo "  ArgoCD:   https://argocd.axror.cloud  (Nginx -> http://127.0.0.1:30080)"
 echo "  Login:    admin"
 echo -n "  Parol:    "
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' 2>/dev/null | base64 -d || echo "(allaqachon o'chirilgan)"

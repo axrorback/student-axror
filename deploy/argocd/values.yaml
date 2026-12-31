@@ -1,12 +1,12 @@
 # argo-cd Helm chart (https://argoproj.github.io/argo-helm) uchun qiymatlar.
-# Uy server: Cloudflare Tunnel TLS'ni tugatadi, ingress va cert-manager kerak emas.
-# Tunnel: argocd.axror.tech -> http://localhost:30080 (argocd-server NodePort).
+# VPS: Nginx TLS'ni tugatadi (certbot), ingress va cert-manager kerak emas.
+# Nginx: argocd.axror.cloud -> http://127.0.0.1:30080 (argocd-server NodePort).
 global:
-  domain: argocd.axror.tech
+  domain: argocd.axror.cloud
 
 configs:
   params:
-    # TLS Cloudflare'da tugaydi
+    # TLS Nginx'da tugaydi
     server.insecure: true
   cm:
     admin.enabled: true

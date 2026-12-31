@@ -58,10 +58,10 @@ metadata:
   name: student-axror-config
 data:
   DEBUG: "false"
-  ALLOWED_HOSTS: "student.axror.tech,localhost"
-  CSRF_TRUSTED_ORIGINS: "https://student.axror.tech"
+  ALLOWED_HOSTS: "student.axror.cloud,localhost"
+  CSRF_TRUSTED_ORIGINS: "https://student.axror.cloud"
   DB_SSL_REQUIRE: "false"
-  AUTHENTIK_URL: "https://auth.axror.tech"
+  AUTHENTIK_URL: "https://auth.axror.cloud"
   AUTHENTIK_APP_SLUG: "student-axror"
   AUTHENTIK_STAFF_GROUPS: "student-axror-teachers,student-axror-admins"
   AUTHENTIK_SUPERUSER_GROUPS: "student-axror-admins"

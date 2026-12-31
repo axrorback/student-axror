@@ -14,7 +14,7 @@ class AuthentikBackendTests(TestCase):
         self.backend.UserModel = User
 
     def claims(self, groups):
-        return {"email": "t@axror.tech", "preferred_username": "teacher1", "groups": groups}
+        return {"email": "t@axror.cloud", "preferred_username": "teacher1", "groups": groups}
 
     def test_rejects_user_without_group(self):
         self.assertFalse(self.backend.verify_claims(self.claims(["students"])))
