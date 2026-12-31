@@ -12,4 +12,4 @@ resources:
 
 images:
   - name: ghcr.io/axrorback/student-axror
-    newTag: latest
+    newTag: ec9f1cdb1b72a1b36d8e792b2d1c23673512ed9b
