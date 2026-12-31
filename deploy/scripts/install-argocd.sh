@@ -21,6 +21,11 @@ if [[ ! -f "$ENV_FILE" ]]; then
 fi
 set -a; source "$ENV_FILE"; set +a
 
+# k3s'ning kubectl'i KUBECONFIG bo'lmasa /etc/rancher/k3s/k3s.yaml ni o'qiydi (faqat root).
+if [[ -z "${KUBECONFIG:-}" && -f "$HOME/.kube/config" ]]; then
+  export KUBECONFIG="$HOME/.kube/config"
+fi
+
 for bin in kubectl helm; do
   command -v "$bin" >/dev/null || { echo "$bin o'rnatilmagan" >&2; exit 1; }
 done
